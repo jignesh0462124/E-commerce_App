@@ -20,9 +20,9 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public void addProduct(Product product, MultipartFile productImmage) {
 		
-		String productImageName = storageService.store(productImmage);
+		String productImageUrl = storageService.uploadFile(productImmage);
 		
-		product.setImageName(productImageName);
+		product.setImageUrl(productImageUrl);
 		
 		this.productDao.save(product);
 	}

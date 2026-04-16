@@ -1,45 +1,43 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
 
 const GetAllCategories = () => {
   const [categories, setCategories] = useState([]);
 
-  const retrieveAllCategories = async () => {
-    const response = await axios.get("http://localhost:8080/api/category/all");
-    return response.data;
-  };
+  const categoriesList = [
+    { id: 1, title: "men's clothing" },
+    { id: 2, title: "women's clothing" },
+    { id: 3, title: "jewelery" },
+    { id: 4, title: "electronics" }
+  ];
 
   useEffect(() => {
-    const getAllCategories = async () => {
-      const allCategories = await retrieveAllCategories();
-      if (allCategories) {
-        setCategories(allCategories);
-      }
-    };
-
-    getAllCategories();
+    setCategories(categoriesList);
   }, []);
 
   return (
-    <div class="list-group form-card border-color">
-      <Link
-        to="/home/all/product/categories"
-        class="list-group-item list-group-item-action bg-color custom-bg-text"
-      >
-        <b>All Categories</b>
-      </Link>
+    <div className="bg-white rounded-xl shadow-md overflow-hidden">
+      <div className="bg-primary text-white px-4 py-3">
+        <h3 className="font-semibold text-lg">Categories</h3>
+      </div>
+      <div className="divide-y divide-gray-100">
+        <Link
+          to="/home"
+          className="block px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors font-medium"
+        >
+          All Categories
+        </Link>
 
-      {categories.map((category) => {
-        return (
+        {categories.map((category) => (
           <Link
+            key={category.id}
             to={`/home/product/category/${category.id}/${category.title}`}
-            class="list-group-item list-group-item-action text-color custom-bg"
+            className="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-primary transition-colors capitalize"
           >
-            <b>{category.title}</b>
+            {category.title}
           </Link>
-        );
-      })}
+        ))}
+      </div>
     </div>
   );
 };

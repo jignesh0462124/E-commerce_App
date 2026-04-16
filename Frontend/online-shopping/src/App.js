@@ -32,15 +32,10 @@ function App() {
         <Route path="about" element={<AboutUs />} />
         <Route path="addproduct" element={<AddProductForm />} />
         <Route path="addcategory" element={<AddCategoryForm />} />
-        <Route path="/product" element={<Product />} />
+<Route path="/product" element={<Product />} />
+        <Route path="/product/:productId" element={<Product />} />
         <Route path="/user/register" element={<AddUserForm />} />
         <Route path="/user/login" element={<UserLoginForm />} />
-        <Route path="/user/admin/register" element={<RegisterAdminForm />} />
-        <Route path="/user/admin/login" element={<AdminLoginPage />} />
-        <Route
-          path="/user/deliveryperson/register"
-          element={<AddDeliveryPerson />}
-        />
         <Route
           path="/user/deliveryperson/login"
           element={<DeliveryPersonLogin />}
@@ -48,10 +43,6 @@ function App() {
         <Route
           path="/home/product/category/:categoryId/:categoryName"
           element={<HomePage />}
-        />
-        <Route
-          path="/product/:productId/category/:categoryId"
-          element={<Product />}
         />
         <Route path="/user/mycart" element={<MyCart />} />
         <Route path="/user/order/payment" element={<AddCardDetails />} />

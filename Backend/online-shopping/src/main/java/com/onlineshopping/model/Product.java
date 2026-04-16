@@ -18,7 +18,7 @@ public class Product {
 	private String description;
 	private int quantity;
     private BigDecimal price;
-    private String imageName;
+    private String imageUrl;
     
     @ManyToOne
     @JoinColumn(name ="categoryId")
@@ -55,11 +55,11 @@ public class Product {
 	public void setPrice(BigDecimal price) {
 		this.price = price;
 	}
-	public String getImageName() {
-		return imageName;
+	public String getImageUrl() {
+		return imageUrl;
 	}
-	public void setImageName(String imageName) {
-		this.imageName = imageName;
+	public void setImageUrl(String imageUrl) {
+		this.imageUrl = imageUrl;
 	}
 	public Category getCategory() {
 		return category;

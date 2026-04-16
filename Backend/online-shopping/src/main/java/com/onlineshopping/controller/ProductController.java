@@ -1,16 +1,10 @@
 package com.onlineshopping.controller;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.Resource;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.FileCopyUtils;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,7 +23,7 @@ import com.onlineshopping.utility.StorageService;
 
 @RestController
 @RequestMapping("api/product")
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(originPatterns = "*")
 public class ProductController {
 	
 	@Autowired
@@ -115,21 +109,10 @@ public class ProductController {
 		
 	}
 	
-	@GetMapping(value="/{productImageName}", produces = "image/*")
-	public void fetchProductImage(@PathVariable("productImageName") String productImageName, HttpServletResponse resp) {
-		System.out.println("request came for fetching product pic");
-		System.out.println("Loading file: " + productImageName);
-		Resource resource = storageService.load(productImageName);
-		if(resource != null) {
-			try(InputStream in = resource.getInputStream()) {
-				ServletOutputStream out = resp.getOutputStream();
-				FileCopyUtils.copy(in, out);
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		}
-		
-		System.out.println("response sent!");
+	@GetMapping(value = "/image/{imageUrl}")
+	public ResponseEntity<?> getProductImageUrl(@PathVariable("imageUrl") String imageUrl) {
+		String url = storageService.load(imageUrl);
+		return ResponseEntity.ok(url);
 	}
 
 }

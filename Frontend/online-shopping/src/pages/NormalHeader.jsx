@@ -2,19 +2,20 @@ import { Link } from "react-router-dom";
 
 const NormalHeader = () => {
   return (
-    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-5">
-      <li class="nav-item">
-        <Link to="/user/register" class="nav-link active" aria-current="page">
-          <b className="text-color">Register User</b>
-        </Link>
-      </li>
-
-      <li class="nav-item">
-        <Link to="/user/login" class="nav-link active" aria-current="page">
-          <b className="text-color">Login User</b>
-        </Link>
-      </li>
-    </ul>
+    <div className="flex items-center space-x-4">
+      <Link
+        to="/user/register"
+        className="text-white hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors"
+      >
+        Register
+      </Link>
+      <Link
+        to="/user/login"
+        className="bg-white text-primary px-4 py-2 rounded-lg font-medium hover:bg-opacity-90 transition-all"
+      >
+        Login
+      </Link>
+    </div>
   );
 };
 

@@ -3,59 +3,34 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const DeliveryPersonHeader = () => {
-  let navigate = useNavigate();
-
-  const user = JSON.parse(sessionStorage.getItem("active-delivery"));
-  console.log(user);
-
   const userLogout = () => {
-    toast.success("logged out!!!", {
+    toast.success("Logged out!", {
       position: "top-center",
       autoClose: 1000,
       hideProgressBar: false,
       closeOnClick: true,
       pauseOnHover: true,
       draggable: true,
-      progress: undefined,
     });
     sessionStorage.removeItem("active-delivery");
-    window.location.reload(true);
+    setTimeout(() => {
+      window.location.reload(true);
+    }, 1000);
   };
 
   return (
-    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-5 text-color">
-      <li class="nav-item">
-        <Link
-          to="/user/delivery/myorders"
-          class="nav-link active"
-          aria-current="page"
-        >
-          <b className="text-color">My Deliveries</b>
-        </Link>
-      </li>
-
-      <li class="nav-item">
-        <Link
-          to="/user/admin/searchOrder"
-          class="nav-link active"
-          aria-current="page"
-        >
-          <b className="text-color">Update Order Delivery</b>
-        </Link>
-      </li>
-
-      <li class="nav-item">
-        <Link
-          to=""
-          class="nav-link active"
-          aria-current="page"
-          onClick={userLogout}
-        >
-          <b className="text-color">Logout</b>
-        </Link>
-        <ToastContainer />
-      </li>
-    </ul>
+    <div className="flex items-center space-x-4">
+      <Link to="/user/delivery/myorders" className="text-white hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">
+        My Deliveries
+      </Link>
+      <Link to="/user/admin/searchOrder" className="text-white hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">
+        Update Delivery
+      </Link>
+      <button onClick={userLogout} className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+        Logout
+      </button>
+      <ToastContainer />
+    </div>
   );
 };
 

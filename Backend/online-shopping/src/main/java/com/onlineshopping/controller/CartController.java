@@ -29,7 +29,7 @@ import com.onlineshopping.model.User;
 
 @RestController
 @RequestMapping("api/user/")
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(originPatterns = "*")
 public class CartController {
 	
 	@Autowired

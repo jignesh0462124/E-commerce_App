@@ -5,69 +5,40 @@ import "react-toastify/dist/ReactToastify.css";
 const AdminHeader = () => {
   let navigate = useNavigate();
 
-  const user = JSON.parse(sessionStorage.getItem("active-admin"));
-  console.log(user);
-
   const adminLogout = () => {
-    toast.success("logged out!!!", {
+    toast.success("Logged out!", {
       position: "top-center",
       autoClose: 1000,
       hideProgressBar: false,
       closeOnClick: true,
       pauseOnHover: true,
       draggable: true,
-      progress: undefined,
     });
     sessionStorage.removeItem("active-admin");
-    window.location.reload(true);
+    setTimeout(() => {
+      window.location.reload(true);
+    }, 1000);
   };
 
   return (
-    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-5">
-      <li class="nav-item">
-        <Link to="/addcategory" class="nav-link active" aria-current="page">
-          <b className="text-color"> Add Category</b>
-        </Link>
-      </li>
-
-      <li class="nav-item">
-        <Link to="/addproduct" class="nav-link active" aria-current="page">
-          <b className="text-color">Add Product</b>
-        </Link>
-      </li>
-
-      <li class="nav-item">
-        <Link
-          to="/user/admin/allorder"
-          class="nav-link active"
-          aria-current="page"
-        >
-          <b className="text-color">All Orders</b>
-        </Link>
-      </li>
-
-      <li class="nav-item">
-        <Link
-          to="/user/admin/assigndelivery"
-          class="nav-link active"
-          aria-current="page"
-        >
-          <b className="text-color">Assign Order Delivery</b>
-        </Link>
-      </li>
-
-      <li class="nav-item">
-        <Link
-          to=""
-          class="nav-link active"
-          aria-current="page"
-          onClick={adminLogout}
-        >
-          <b className="text-color">Logout</b>
-        </Link>
-        <ToastContainer />
-      </li>
-    </ul>
+    <div className="flex items-center space-x-4">
+      <Link to="/addcategory" className="text-white hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">
+        Add Category
+      </Link>
+      <Link to="/addproduct" className="text-white hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">
+        Add Product
+      </Link>
+      <Link to="/user/admin/allorder" className="text-white hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">
+        All Orders
+      </Link>
+      <Link to="/user/admin/assigndelivery" className="text-white hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">
+        Assign Delivery
+      </Link>
+      <button onClick={adminLogout} className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+        Logout
+      </button>
+      <ToastContainer />
+    </div>
   );
 };
 
